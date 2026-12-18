@@ -36,6 +36,10 @@ inputs:
     description: "Optional newline-separated list of dependency manifest paths (relative to path). When set, skips manifest discovery — supply from an upstream prepare step to avoid scanning large repos."
     required: false
     default: ''
+  save-cache:
+    description: "Save the composer and npm caches"
+    required: false
+    default: 'true'
 
 runs:
   using: "composite"
@@ -127,7 +131,7 @@ runs:
 
     - name: Save Composer Cache
       id: cache-composer-save
-      if: steps.cache-composer.outputs.cache-hit != 'true'
+      if: inputs.save-cache != 'false' && steps.cache-composer.outputs.cache-hit != 'true'
       uses: actions/cache/save@v4
       with:
         key: ${{ steps.cache-composer.outputs.cache-primary-key }}
@@ -135,7 +139,7 @@ runs:
 
     - name: Save NPM Cache
       id: cache-npm-save
-      if: steps.cache-npm.outputs.cache-hit != 'true'
+      if: inputs.save-cache != 'false' && steps.cache-npm.outputs.cache-hit != 'true'
       uses: actions/cache/save@v4
       with:
         key: ${{ steps.cache-npm.outputs.cache-primary-key }}

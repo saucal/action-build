@@ -48,6 +48,9 @@ This should be compatible with any codebase structure, but it has been tested wi
     # filesystem walk; tracked-only so vendor/node_modules are skipped), falling
     # back to a pruned `find` if `path` is not a git checkout.
     manifest_list: ""
+
+    # Save the composer and npm caches after the build (set "false" to only restore)
+    save-cache: "true"
 ```
 
 ## Which node packages build
